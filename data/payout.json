@@ -1,0 +1,14 @@
+{
+  "_not": "Alıcı ülkede yaygın para alma yöntemleri (marka/sistem adları, çevrilmez). Yalnızca bilgi içindir.",
+  "US": ["ACH", "Zelle", "debit card"], "GB": ["Faster Payments", "bank account"], "DE": ["SEPA Instant", "IBAN"], "FR": ["SEPA Instant", "IBAN"],
+  "ES": ["SEPA Instant", "Bizum", "IBAN"], "IT": ["SEPA Instant", "IBAN"], "NL": ["SEPA Instant", "iDEAL", "IBAN"], "BE": ["SEPA Instant", "Payconiq", "IBAN"],
+  "CH": ["SIC", "TWINT", "IBAN"], "AT": ["SEPA Instant", "IBAN"], "SE": ["Swish", "Bankgiro"], "NO": ["Vipps", "bank account"], "PL": ["BLIK", "Express Elixir"],
+  "PT": ["MB WAY", "SEPA Instant"], "IE": ["SEPA Instant", "IBAN"], "TR": ["FAST", "IBAN", "PTT"], "UA": ["Visa/Mastercard cards", "IBAN"],
+  "AE": ["bank account", "cash pickup"], "SA": ["SARIE", "STC Pay", "cash pickup"], "QA": ["bank account", "cash pickup"], "IN": ["UPI", "IMPS", "bank account"],
+  "PK": ["Raast", "Easypaisa", "JazzCash", "cash pickup"], "BD": ["bKash", "Nagad", "Rocket", "bank account"], "PH": ["GCash", "Maya", "cash pickup", "bank account"],
+  "CN": ["Alipay", "WeChat Pay", "UnionPay"], "JP": ["Zengin bank transfer"], "KR": ["bank account"], "SG": ["PayNow", "FAST"], "ID": ["BI-FAST", "GoPay", "OVO", "DANA"],
+  "VN": ["NAPAS 247", "MoMo", "cash pickup"], "TH": ["PromptPay", "bank account"], "MY": ["DuitNow", "Touch 'n Go eWallet"], "AU": ["PayID", "BSB/account"],
+  "NZ": ["bank account"], "CA": ["Interac e-Transfer", "bank account"], "MX": ["SPEI", "OXXO", "Banco Azteca", "Coppel"], "BR": ["Pix", "bank account"],
+  "AR": ["CBU/CVU", "Mercado Pago"], "CO": ["Nequi", "Daviplata", "bank account"], "NG": ["bank account (NIP)", "OPay", "cash pickup"], "EG": ["InstaPay", "Vodafone Cash", "cash pickup"],
+  "MA": ["cash pickup", "bank account"], "ZA": ["EFT", "bank account"], "KE": ["M-Pesa", "Airtel Money", "bank account"], "GH": ["MTN MoMo", "Telecel Cash", "bank account"]
+}
