@@ -8,7 +8,7 @@ const REPO = "mehmetgulebak/ebankamatik";
 const FILES = [
   "config.json", "data/countries.json", "data/providers.json", "data/payout.json", "data/rates.json",
   "i18n/strings.js", "i18n/more.js", "i18n/extra.js", "i18n/legal.js", "i18n/grammar.js", "i18n/canli.js", "i18n/seo.js",
-  "assets/style.css", "assets/app.js", "assets/canli.js", "assets/logo.svg", "src/build.js", "src/serve.js", "src/yukle.js",
+  "assets/style.css", "assets/app.js", "assets/canli.js", "assets/logo.svg", "src/build.js", "src/serve.js", "src/yukle.js", "src/test.js",
   "ORTAKLIKLAR.md", "YASAL.md", ".github/workflows/yayin.yml" // iş akışı en sonda: tek derleme tetiklensin
 ];
 const gh = (args, input) => execFileSync("gh", args, { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
