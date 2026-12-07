@@ -1,0 +1,254 @@
+{
+  "brand": "eBankamatik",
+  "domain": "https://ebankamatik.com",
+  "defaultLang": "en",
+  "langs": [
+    "en",
+    "tr",
+    "es",
+    "pt",
+    "fr",
+    "de",
+    "ru",
+    "ar",
+    "it",
+    "nl",
+    "sv",
+    "nb",
+    "pl",
+    "uk",
+    "hi",
+    "ur",
+    "bn",
+    "fil",
+    "zh",
+    "ja",
+    "ko",
+    "id",
+    "vi",
+    "th",
+    "ms",
+    "sw"
+  ],
+  "_countryLangs": "Bir güzergâh sayfası İngilizce + gönderen ülkenin dilleri + alıcı ülkenin dillerinde üretilir (insanlar kendi dilinde arar).",
+  "countryLangs": {
+    "US": [
+      "en",
+      "es"
+    ],
+    "GB": [
+      "en"
+    ],
+    "DE": [
+      "de"
+    ],
+    "FR": [
+      "fr"
+    ],
+    "ES": [
+      "es"
+    ],
+    "IT": [
+      "it"
+    ],
+    "NL": [
+      "nl"
+    ],
+    "BE": [
+      "nl",
+      "fr"
+    ],
+    "CH": [
+      "de",
+      "fr",
+      "it"
+    ],
+    "AT": [
+      "de"
+    ],
+    "SE": [
+      "sv"
+    ],
+    "NO": [
+      "nb"
+    ],
+    "PL": [
+      "pl"
+    ],
+    "PT": [
+      "pt"
+    ],
+    "IE": [
+      "en"
+    ],
+    "TR": [
+      "tr"
+    ],
+    "RU": [
+      "ru"
+    ],
+    "UA": [
+      "uk",
+      "ru"
+    ],
+    "AE": [
+      "ar"
+    ],
+    "SA": [
+      "ar"
+    ],
+    "QA": [
+      "ar"
+    ],
+    "IN": [
+      "hi"
+    ],
+    "PK": [
+      "ur"
+    ],
+    "BD": [
+      "bn"
+    ],
+    "PH": [
+      "fil"
+    ],
+    "CN": [
+      "zh"
+    ],
+    "JP": [
+      "ja"
+    ],
+    "KR": [
+      "ko"
+    ],
+    "SG": [
+      "zh"
+    ],
+    "ID": [
+      "id"
+    ],
+    "VN": [
+      "vi"
+    ],
+    "TH": [
+      "th"
+    ],
+    "MY": [
+      "ms"
+    ],
+    "AU": [
+      "en"
+    ],
+    "NZ": [
+      "en"
+    ],
+    "CA": [
+      "fr"
+    ],
+    "MX": [
+      "es"
+    ],
+    "BR": [
+      "pt"
+    ],
+    "AR": [
+      "es"
+    ],
+    "CO": [
+      "es"
+    ],
+    "NG": [
+      "en"
+    ],
+    "EG": [
+      "ar"
+    ],
+    "MA": [
+      "ar",
+      "fr"
+    ],
+    "ZA": [
+      "en"
+    ],
+    "KE": [
+      "sw"
+    ],
+    "GH": [
+      "en"
+    ]
+  },
+  "operator": {
+    "name": "[ŞİRKET UNVANI]",
+    "address": "[ADRES]",
+    "email": "[E-POSTA]",
+    "register": "[TİCARET SİCİL / VERGİ NO]"
+  },
+  "popular": [
+    [
+      "US",
+      "MX"
+    ],
+    [
+      "US",
+      "IN"
+    ],
+    [
+      "US",
+      "PH"
+    ],
+    [
+      "GB",
+      "IN"
+    ],
+    [
+      "DE",
+      "TR"
+    ],
+    [
+      "AE",
+      "IN"
+    ],
+    [
+      "SA",
+      "PK"
+    ],
+    [
+      "US",
+      "NG"
+    ],
+    [
+      "GB",
+      "NG"
+    ],
+    [
+      "BR",
+      "US"
+    ],
+    [
+      "CA",
+      "IN"
+    ],
+    [
+      "AU",
+      "GB"
+    ],
+    [
+      "ES",
+      "CO"
+    ],
+    [
+      "FR",
+      "MA"
+    ],
+    [
+      "TR",
+      "DE"
+    ],
+    [
+      "BR",
+      "RU"
+    ]
+  ],
+  "utm": "utm_source=ebankamatik&utm_medium=comparison",
+  "indexNowKey": "18a7d0ad975401730d4d81f1bc5174d5"
+}
