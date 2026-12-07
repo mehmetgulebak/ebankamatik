@@ -1,0 +1,99 @@
+{
+  "_not": "Kapsam ve ortaklık bilgileri 2026-12 itibarıyla bilinen durumdur; her sağlayıcı için 'teyit' alanı onaylanınca true yapılır. affiliateUrl içindeki {AFF} ortaklık onaylandıktan sonra verilen kimlikle değiştirilir; boş kaldıkça düz site adresine gider.",
+  "providers": [
+    {
+      "id": "wise", "name": "Wise", "site": "https://wise.com",
+      "network": "Partnerize (Wise Affiliate Program)", "model": "CPA – kişisel ve kurumsal kayıt başına",
+      "affiliateUrl": "https://wise.com/invite/{AFF}", "aff": "",
+      "speed": "minutes-2d", "rateType": "mid", "fee": "low", "type": ["bank"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","CH","AT","SE","NO","PL","PT","IE","AE","IN","SG","JP","AU","NZ","CA","MX","BR"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "remitly", "name": "Remitly", "site": "https://www.remitly.com",
+      "network": "Impact", "model": "CPA – ilk transfer",
+      "affiliateUrl": "https://remitly.pxf.io/{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "low", "type": ["bank","cash","wallet"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","AT","SE","NO","PL","PT","IE","AE","SG","AU","NZ","CA"],
+      "receiveExclude": ["RU","IR","SY","KP","CU","US","GB","DE","FR","NL","BE","AT","SE","NO","CH","IE","AU","NZ","CA","SG","JP"], "teyit": false
+    },
+    {
+      "id": "worldremit", "name": "WorldRemit", "site": "https://www.worldremit.com",
+      "network": "Impact", "model": "CPA – ilk transfer",
+      "affiliateUrl": "https://worldremit.pxf.io/{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "low", "type": ["bank","cash","wallet","airtime"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","CH","AT","SE","NO","PL","PT","IE","AE","SA","QA","SG","JP","AU","NZ","CA","ZA"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "westernunion", "name": "Western Union", "site": "https://www.westernunion.com",
+      "network": "CJ Affiliate / Awin (ülkeye göre)", "model": "CPA / gelir payı",
+      "affiliateUrl": "https://www.westernunion.com/?{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "medium", "type": ["bank","cash","wallet"],
+      "sendFrom": ["*"], "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "moneygram", "name": "MoneyGram", "site": "https://www.moneygram.com",
+      "network": "CJ Affiliate", "model": "CPA",
+      "affiliateUrl": "https://www.moneygram.com/?{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "medium", "type": ["bank","cash","wallet"],
+      "sendFrom": ["*"], "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "xe", "name": "Xe", "site": "https://www.xe.com",
+      "network": "Impact", "model": "CPA – ilk transfer",
+      "affiliateUrl": "https://xe.pxf.io/{AFF}", "aff": "",
+      "speed": "1-3d", "rateType": "markup", "fee": "none", "type": ["bank"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","CH","AT","SE","NO","PL","PT","IE","AU","NZ","CA","SG"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "revolut", "name": "Revolut", "site": "https://www.revolut.com",
+      "network": "Impact", "model": "CPA – hesap açılışı",
+      "affiliateUrl": "https://revolut.pxf.io/{AFF}", "aff": "",
+      "speed": "minutes-2d", "rateType": "mid", "fee": "low", "type": ["bank","app"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","CH","AT","SE","NO","PL","PT","IE","SG","JP","AU","NZ","BR","MX","IN"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "paysend", "name": "Paysend", "site": "https://paysend.com",
+      "network": "Awin / Admitad", "model": "CPA – ilk transfer",
+      "affiliateUrl": "https://paysend.com/?{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "fixed", "type": ["card","bank","wallet"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","CH","AT","SE","NO","PL","PT","IE","TR","UA","AE","AU","NZ","CA"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "ria", "name": "Ria Money Transfer", "site": "https://www.riamoneytransfer.com",
+      "network": "Doğrudan ortaklık", "model": "CPA",
+      "affiliateUrl": "https://www.riamoneytransfer.com/?{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "low", "type": ["bank","cash","wallet"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","CH","AT","SE","NO","PL","PT","IE","AE","SA","QA","MY","AU","NZ","CA"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "instarem", "name": "Instarem", "site": "https://www.instarem.com",
+      "network": "Impact", "model": "CPA",
+      "affiliateUrl": "https://instarem.pxf.io/{AFF}", "aff": "",
+      "speed": "minutes-2d", "rateType": "mid", "fee": "low", "type": ["bank"],
+      "sendFrom": ["US","GB","DE","FR","ES","IT","NL","BE","AT","SE","PL","PT","IE","SG","AU","NZ","CA","IN"],
+      "receiveExclude": ["RU","IR","SY","KP","CU","US","CA"], "teyit": false
+    },
+    {
+      "id": "skrill", "name": "Skrill", "site": "https://www.skrill.com",
+      "network": "Paysafe Affiliate (Income Access)", "model": "CPA",
+      "affiliateUrl": "https://www.skrill.com/?{AFF}", "aff": "",
+      "speed": "minutes-2d", "rateType": "markup", "fee": "low", "type": ["wallet","bank"],
+      "sendFrom": ["GB","DE","FR","ES","IT","NL","BE","AT","SE","NO","PL","PT","IE","TR","AE","AU","NZ","CA"],
+      "receiveExclude": ["RU","IR","SY","KP","CU"], "teyit": false
+    },
+    {
+      "id": "koronapay", "name": "Korona Pay", "site": "https://koronapay.com",
+      "network": "Doğrudan / referans", "model": "Görüşülecek",
+      "affiliateUrl": "https://koronapay.com/?{AFF}", "aff": "",
+      "speed": "minutes", "rateType": "markup", "fee": "low", "type": ["cash","card"],
+      "sendFrom": ["TR","AE","RU"],
+      "receiveExclude": [], "receiveOnly": ["RU","TR","UA","AE"], "teyit": false
+    }
+  ]
+}
