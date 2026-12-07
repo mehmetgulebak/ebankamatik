@@ -1,0 +1,7 @@
+{
+  "US":"USD","GB":"GBP","DE":"EUR","FR":"EUR","ES":"EUR","IT":"EUR","NL":"EUR","BE":"EUR","CH":"CHF","AT":"EUR",
+  "SE":"SEK","NO":"NOK","PL":"PLN","PT":"EUR","IE":"EUR","TR":"TRY","RU":"RUB","UA":"UAH","AE":"AED","SA":"SAR",
+  "QA":"QAR","IN":"INR","PK":"PKR","BD":"BDT","PH":"PHP","CN":"CNY","JP":"JPY","KR":"KRW","SG":"SGD","ID":"IDR",
+  "VN":"VND","TH":"THB","MY":"MYR","AU":"AUD","NZ":"NZD","CA":"CAD","MX":"MXN","BR":"BRL","AR":"ARS","CO":"COP",
+  "NG":"NGN","EG":"EGP","MA":"MAD","ZA":"ZAR","KE":"KES","GH":"GHS"
+}
