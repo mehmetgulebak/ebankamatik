@@ -1,0 +1,126 @@
+/* eBankamatik · arayüz teması (kimlik v3, açık tema, uluslararası transfer haritası). style.css ve tokens.css'ten SONRA yüklenir; yalnız mevcut sınıfları yeniden biçimler.
+   Gerekli varlıklar: /assets/img/hero-1920.webp, hero-1280.webp, hero-rtl-1920.webp, hero-rtl-1280.webp, hero-mobil.webp, hero-rtl-mobil.webp,
+   /assets/brand/ebankamatik-logo-renkli-acik-zemin.svg */
+:root{font-family:var(--ebk-font-text)}
+body{background:var(--ebk-white);color:var(--ebk-text);font-size:16px;line-height:1.5}
+h1,h2,h3,.logo,.cta,.bigrate,.lg strong,.midconv strong{font-family:var(--ebk-font-display)}
+
+/* üst bar: beyaz, ince alt kenar */
+.top{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);color:var(--ebk-ink);border-bottom:1px solid var(--ebk-line);height:68px}
+.logo img{height:30px;width:auto;display:block}
+.lang summary{border:1px solid var(--ebk-line);background:var(--ebk-white);padding:9px 16px;font-weight:500;color:var(--ebk-text)}
+.lang summary:hover{background:var(--ebk-surface)}
+.lang nav{border:1px solid var(--ebk-line);border-radius:16px;padding:8px;box-shadow:0 24px 60px #0b0b141f}
+
+/* ana sayfa hero: sitenin 46 ülkesi ve güzergâhları noktalı dünya haritasında (gerçek veri), yazı solda */
+.hero{position:relative;overflow:hidden;color:var(--ebk-ink);padding:104px 0 112px;
+  background:#fff url(/assets/img/hero-1920.webp) right center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#FFFFFF 0%,#FFFFFFE6 36%,#FFFFFF00 62%)}
+.hero>.wrap{position:relative}
+.hero h1{font-size:clamp(42px,6.2vw,80px);line-height:1.03;letter-spacing:-.028em;font-weight:700;margin:0 0 20px;max-width:640px;color:var(--ebk-ink)}
+.hero h1 em{font-style:normal;color:inherit;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(180deg,transparent 56%,var(--ebk-marker) 56%,var(--ebk-marker) 94%,transparent 94%)}
+.lead{font-size:20px;line-height:1.55;color:var(--ebk-text-2);max-width:560px}
+
+/* güzergâh ve diğer sayfalar: fotoğrafsız, açık gri bant */
+.hero.small{background:var(--ebk-surface);padding:44px 0 64px}
+.hero.small::before{display:none}
+.hero.small h1{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.025em;line-height:1.06;max-width:860px}
+.hero.small .lead{max-width:720px}
+.crumbs{color:var(--ebk-mute)}.crumbs a:hover{color:var(--ebk-violet)}
+.flags i{color:var(--ebk-violet)}
+.chips span{background:var(--ebk-white);border:1px solid var(--ebk-line);color:var(--ebk-text-2)}
+
+/* sağdan sola diller: harita aynalanmaz; ayrı görselde güzergâhlar solda, yazı sağda */
+[dir=rtl] .hero{background-image:url(/assets/img/hero-rtl-1920.webp);background-position:left center}
+[dir=rtl] .hero::before{background:linear-gradient(270deg,#FFFFFF 0%,#FFFFFFE6 36%,#FFFFFF00 62%)}
+[dir=rtl] .hero.small{background-image:none}
+
+/* arama kartı: hesaplayıcı gibi beyaz kart */
+.search{background:var(--ebk-white);border:1px solid var(--ebk-line);border-radius:var(--ebk-radius-l);padding:10px;gap:10px;box-shadow:var(--ebk-shadow);max-width:860px}
+.search label{background:var(--ebk-surface);border-radius:var(--ebk-radius);padding:10px 16px}
+.search label span{font-size:11px;letter-spacing:.08em;color:var(--ebk-mute)}
+.search select{font-size:18px;color:var(--ebk-ink)}
+.swap{background:var(--ebk-white);border:1px solid var(--ebk-line);color:var(--ebk-ink);width:46px;height:46px}
+.swap:hover{border-color:var(--ebk-violet);color:var(--ebk-violet)}
+.cta{background:var(--ebk-ink);color:#fff;border-radius:var(--ebk-radius);min-height:56px;padding:0 30px;font-weight:600;letter-spacing:-.01em}
+.cta:hover{background:var(--ebk-ink-hover);transform:none}
+.cta.sm{border-radius:12px;min-height:44px}
+.trust{color:var(--ebk-text-2)}.trust li::before{content:"✓";color:var(--ebk-success)}
+
+/* içerik */
+h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.022em;font-weight:700;margin:0 0 22px;color:var(--ebk-ink)}
+.notice{background:var(--ebk-violet-tint);border:1px solid #E2DBFF;border-radius:var(--ebk-radius);color:var(--ebk-text-2)}
+.notice strong{color:var(--ebk-violet)}
+.list{margin-top:-32px}
+.hero:not(.small)+.list{margin-top:32px}
+.grid{gap:10px}
+.grid a{background:var(--ebk-white);border:1px solid var(--ebk-line);border-radius:14px;padding:15px 18px;transition:border-color .15s,box-shadow .15s}
+.grid a:hover{border-color:var(--ebk-violet);box-shadow:0 8px 24px #5b3fe014}
+.grid a b{background:var(--ebk-surface);color:var(--ebk-text-2)}
+
+/* sağlayıcı kartları */
+.card{border:1px solid var(--ebk-line);border-radius:var(--ebk-radius-l);padding:22px 26px;box-shadow:none}
+.card.best{border:2px solid var(--ebk-violet);box-shadow:0 16px 40px #5b3fe014}
+.pname h3{font-size:20px;letter-spacing:-.025em;color:var(--ebk-ink)}
+.mono{border-radius:12px;background:var(--ebk-violet-tint);color:var(--ebk-violet);font-family:var(--ebk-font-display)}
+/* sağlayıcı logosu (assets/saglayici/, sağlayıcı panelinde onaylı resmî logo): beyaz kutuda kendi renginde, yeniden boyanmaz */
+.plogo{width:124px;height:48px;flex:0 0 auto;border:1px solid var(--ebk-line);border-radius:12px;background:var(--ebk-white);display:grid;place-items:center}
+.plogo img{display:block;max-width:100px;max-height:26px;width:auto;height:auto}
+.lp img{max-height:26px}
+.card dt,.lg span,.live-head label span,.midconv span{letter-spacing:.07em}
+
+/* canlı fiyatlar: en çok ulaşan satır yeşil zeminli */
+.live{border:1px solid var(--ebk-line);border-radius:var(--ebk-radius-l);padding:20px;box-shadow:var(--ebk-shadow)}
+.live-head b{font-family:var(--ebk-font-display);font-size:19px;color:var(--ebk-ink)}
+.live-head label{background:var(--ebk-surface);border-radius:14px}
+.lrow{border-radius:14px}
+.lrow.first{background:var(--ebk-success-tint)}
+.lg strong{font-size:24px;letter-spacing:-.03em;color:var(--ebk-ink)}
+.lrow.first .lg strong{color:var(--ebk-success)}
+.tag{color:var(--ebk-success)}
+.neg{color:var(--ebk-loss)}
+.dot{background:var(--ebk-live)}
+
+/* kur tablosu, SSS */
+.bigrate{font-size:32px;letter-spacing:-.035em;color:var(--ebk-ink)}.bigrate b{color:var(--ebk-violet)}
+.conv{border-radius:var(--ebk-radius)}.conv td:last-child{color:var(--ebk-ink)}
+.rank a{color:var(--ebk-violet)}
+.faq details{border-radius:var(--ebk-radius);padding:20px 24px}
+.faq summary{font-family:var(--ebk-font-display);letter-spacing:-.02em;color:var(--ebk-ink)}
+.faq details[open]{border-color:#CFC4FF}
+
+/* alt bilgi: açık gri, yasal metin okunaklı */
+.foot{background:var(--ebk-surface);color:var(--ebk-mute);border-top:1px solid var(--ebk-line);padding:56px 0}
+.foot .disc{color:var(--ebk-text-2)}
+.foot a{color:var(--ebk-ink)}
+
+/* yönlendirme sayfası */
+.go{background:var(--ebk-white);color:var(--ebk-ink)}
+.go-box small{color:var(--ebk-mute)}
+.go-box h1{font-size:clamp(64px,10vw,104px);line-height:1;letter-spacing:-.04em;font-weight:700;margin:12px 0 0}
+.go-box p{margin:0;font-size:18px}
+.go-box{width:min(640px,100%);box-sizing:border-box;padding:0 20px}
+.go-box small{line-height:2;max-width:100%;padding:0}.go-box small a{color:inherit}
+
+@media(max-width:760px){
+  /* mobil hero: harita üstte bant (Avrupa–Asya güzergâhları), yazı altta */
+  .hero{background:var(--ebk-white);padding:0 0 56px}
+  .hero::before{position:static;display:block;height:280px;margin-bottom:28px;
+    background:url(/assets/img/hero-1280.webp) 100% 40%/auto 130% no-repeat}
+  [dir=rtl] .hero{background-image:none}
+  [dir=rtl] .hero::before{background:url(/assets/img/hero-rtl-1280.webp) left 14px top 40%/auto 130% no-repeat}
+  .hero h1{font-size:40px}
+  .hero.small{background:var(--ebk-surface);padding:28px 0 56px}
+  .hero.small::before{display:none}
+  .hero.small h1{font-size:32px}
+  .lead{font-size:17px}
+  .search{border-radius:20px}
+  .card{border-radius:var(--ebk-radius)}
+}
+@media(max-width:480px){
+  /* telefon: aynı kırpımın 3× karşılığı, her telefon genişliğinde aynı kadraj */
+  .hero::before{height:auto;aspect-ratio:39/28;background:url(/assets/img/hero-mobil.webp) center/100% 100% no-repeat}
+  [dir=rtl] .hero::before{background:url(/assets/img/hero-rtl-mobil.webp) center/100% 100% no-repeat}
+}

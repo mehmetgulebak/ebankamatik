@@ -7,6 +7,9 @@ const ROOT = path.join(__dirname, "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const COUNTRIES = JSON.parse(fs.readFileSync(path.join(ROOT, "data/countries.json"), "utf8"));
 const { providers: PROVIDERS } = JSON.parse(fs.readFileSync(path.join(ROOT, "data/providers.json"), "utf8"));
+// Sağlayıcı logoları: yonetim/ panelinde onaylanıp assets/saglayici/ altına yazılanlar (yoksa harf gösterilir)
+const LOGOS = Object.fromEntries(PROVIDERS.map(p => [p.id, ["svg", "png", "webp"].map(e => `${p.id}.${e}`)
+  .find(f => fs.existsSync(path.join(ROOT, "assets/saglayici", f)))]).filter(([, f]) => f).map(([id, f]) => [id, `/assets/saglayici/${f}`]));
 const CORE = { ...require(path.join(ROOT, "i18n/strings.js")), ...require(path.join(ROOT, "i18n/more.js")) };
 const EXTRA = require(path.join(ROOT, "i18n/extra.js"));
 const LEGAL = require(path.join(ROOT, "i18n/legal.js"));
@@ -14,6 +17,9 @@ const LIVE = require(path.join(ROOT, "i18n/canli.js"));
 const SEO = require(path.join(ROOT, "i18n/seo.js"));
 const PAYOUT = JSON.parse(fs.readFileSync(path.join(ROOT, "data/payout.json"), "utf8"));
 // Wise karşılaştırma verisindeki takma adlar → bizim sağlayıcı kimliklerimiz (ortaklık bağlantısı için)
+// Kimlik v3 (assets/tasarim/ENTEGRASYON): sıra önemli, tokens ve tema style.css'ten sonra
+const STYLES = `<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/tema.css">
+<link rel="preload" href="/assets/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>`;
 const ALIAS = { wise: "wise", remitly: "remitly", "world-remit": "worldremit", "western-union": "westernunion", moneygram: "moneygram", xe: "xe", revolut: "revolut", paysend: "paysend", ria: "ria", instarem: "instarem", skrill: "skrill" };
 // Para birimine göre makul varsayılan gönderim tutarı
 const DEFAULT_AMOUNT = { JPY: 100000, KRW: 1000000, IDR: 10000000, VND: 20000000, INR: 50000, PKR: 200000, BDT: 100000, PHP: 50000, NGN: 1000000, ARS: 1000000, COP: 3000000, EGP: 30000, KES: 100000, THB: 30000, RUB: 100000, UAH: 30000, TRY: 30000, MXN: 15000, BRL: 5000, ZAR: 15000, GHS: 10000, SEK: 10000, NOK: 10000, CNY: 5000, MAD: 10000, PLN: 4000, MYR: 4000, AED: 4000, SAR: 4000, QAR: 4000 };
@@ -117,11 +123,12 @@ function layout({ L, title, desc, pathOf, alt = LANGS, body, jsonld = [] }) {
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">${alts}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="${BRAND}"><meta property="og:locale" content="${L}">
-<meta name="theme-color" content="#0b0b14"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://api.wise.com" crossorigin><link rel="stylesheet" href="/assets/style.css">
+<meta property="og:image" content="${cfg.domain}/assets/og/ebankamatik-og-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/assets/icons/site.webmanifest">
+<link rel="preconnect" href="https://api.wise.com" crossorigin>${STYLES}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("")}
 </head><body>
-<header class="top"><div class="wrap row"><a class="logo" href="/${L}/"><img src="/assets/logo.svg" alt="" width="28" height="28"><span>${BRAND}</span></a>
+<header class="top"><div class="wrap row"><a class="logo" href="/${L}/"><img src="/assets/brand/ebankamatik-logo-renkli-acik-zemin.svg" alt="${BRAND}" width="160" height="30"></a>
 <details class="lang"><summary>${S.label}</summary><nav>${langMenu}</nav></details></div></header>
 <main>${body}</main>
 <footer class="foot"><div class="wrap"><p class="disc">${esc(fill(S.notice, { brand: BRAND }))}</p>
@@ -145,7 +152,7 @@ function providerCard(L, p, f, t, rank) {
   const S = T[L];
   const href = `/go/${p.id}/?from=${f}&to=${t}&lang=${L}`;
   return `<article class="card${rank === 0 ? " best" : ""}">
-<div class="pname"><span class="mono">${esc(p.name.slice(0, 1))}</span><div><h3>${esc(p.name)}</h3><small>${p.type.map(x => S.types[x]).join(" · ")}</small></div></div>
+<div class="pname">${LOGOS[p.id] ? `<span class="plogo"><img src="${LOGOS[p.id]}" alt="" loading="lazy"></span>` : `<span class="mono">${esc(p.name.slice(0, 1))}</span>`}<div><h3>${esc(p.name)}</h3><small>${p.type.map(x => S.types[x]).join(" · ")}</small></div></div>
 <dl><div><dt>${S.rate}</dt><dd>${S.rates[p.rateType]}</dd></div><div><dt>${S.fee}</dt><dd>${S.fees[p.fee]}</dd></div><div><dt>${S.speed}</dt><dd>${S.speeds[p.speed]}</dd></div></dl>
 <div class="go-col"><a class="cta" href="${href}" rel="sponsored nofollow noopener" target="_blank">${esc(fill(S.go, { p: p.name }))} →</a><small class="ad">${esc(S.ad)}</small></div></article>`;
 }
@@ -154,8 +161,9 @@ function liveBox(L, f, t, v) {
   const S = T[L], Z = LIVE[L] || LIVE.en;
   const ids = new Set(PROVIDERS.map(p => p.id));
   const aff = Object.fromEntries(Object.entries(ALIAS).filter(([, id]) => ids.has(id)));
+  const logos = Object.fromEntries(Object.entries(aff).filter(([, id]) => LOGOS[id]).map(([a, id]) => [a, LOGOS[id]]));
   const i18n = { ...Z, rate: S.rate, fee: S.fee, go: S.go, ad: S.ad };
-  return `<section class="live" data-lang="${L}" data-from="${f}" data-to="${t}" data-fc="${v.fc}" data-tc="${v.tc}" data-i18n="${esc(JSON.stringify(i18n))}" data-aff="${esc(JSON.stringify(aff))}">
+  return `<section class="live" data-lang="${L}" data-from="${f}" data-to="${t}" data-fc="${v.fc}" data-tc="${v.tc}" data-i18n="${esc(JSON.stringify(i18n))}" data-aff="${esc(JSON.stringify(aff))}" data-logos="${esc(JSON.stringify(logos))}">
 <div class="live-head"><span class="dot"></span><b>${esc(Z.live)}</b><label><span>${esc(Z.amount)}</span><input type="number" inputmode="decimal" min="1" value="${DEFAULT_AMOUNT[v.fc] || 1000}"><em>${v.fc}</em></label><span class="mid"></span></div>
 <div class="live-rows" aria-live="polite"><p class="muted">${esc(Z.loading)}</p></div>
 <p class="src">${esc(Z.src)}</p></section>`;
@@ -230,6 +238,7 @@ function legalPage(L) {
   const own = !!LEGAL[L];
   const full0 = LEGAL[L] || LEGAL.en;
   const opMissing = Object.values(cfg.operator).some(x => /^\[/.test(x));
+  // Şirket bilgisi girilmediyse künye bölümü gösterilmez; kalan bölümler 1'den numaralanır
   const full = { ...full0, sections: opMissing ? full0.sections.slice(1) : full0.sections };
   const v = { brand: BRAND, updated: TODAY, ...cfg.operator };
   if (/^\[/.test(v.email)) v.email = "info@" + new URL(cfg.domain).hostname;
@@ -238,7 +247,7 @@ function legalPage(L) {
 <section class="wrap legal"><aside class="notice" role="note"><strong>ⓘ</strong><p>${esc(fill(S.notice, v))}</p></aside>
 <p><b>${esc(S.rank)}</b></p><p>${esc(S.priv)}</p><p>${esc(fill(S.disclosure, v))}</p>
 <h2 lang="${own ? L : "en"}" dir="ltr">${esc(full.title)}${own ? "" : " (English)"}</h2>
-<div lang="${own ? L : "en"}" dir="ltr">${full.sections.map(([h, p]) => `<h3>${esc(h)}</h3><p>${esc(fill(p, v))}</p>`).join("")}</div></section>`;
+<div lang="${own ? L : "en"}" dir="ltr">${full.sections.map(([h, p], i) => `<h3>${esc(h.replace(/^\d+\.\s*/, `${i + 1}. `))}</h3><p>${esc(fill(p, v))}</p>`).join("")}</div></section>`;
   return layout({ L, title: `${S.legal} – ${BRAND}`, desc: fill(S.notice, v).slice(0, 155), pathOf: legalPath, body });
 }
 
@@ -246,7 +255,7 @@ function legalPage(L) {
 function goPage(p) {
   const base = p.aff ? p.affiliateUrl.replace("{AFF}", encodeURIComponent(p.aff)) : p.site;
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name)}</title><link rel="stylesheet" href="/assets/style.css"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name)}</title><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">${STYLES}</head>
 <body class="go"><div class="go-box"><img src="/assets/logo.svg" alt="" width="40" height="40"><p id="m">→ ${esc(p.name)}</p><a id="l" class="cta" href="${esc(base)}" rel="sponsored nofollow">${esc(p.name)}</a><small id="n"></small></div>
 <script>(function(){var q=new URLSearchParams(location.search),u=new URL(${JSON.stringify(base)});
 "${cfg.utm}".split("&").forEach(function(kv){var a=kv.split("=");u.searchParams.set(a[0],a[1]);});
@@ -296,7 +305,9 @@ function rateBlock(L, f, t, v) {
 (async () => {
 RATES = await loadRates();
 fs.rmSync(OUT, { recursive: true, force: true });
-fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
+// assets/tasarim/ Pantheon tasarım teslim klasörüdür (arşivler, iç notlar): yayına gitmez
+fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true, filter: src => !src.startsWith(path.join(ROOT, "assets", "tasarim")) });
+fs.copyFileSync(path.join(ROOT, "assets/icons/favicon.ico"), path.join(OUT, "favicon.ico"));
 // Arama formu için yönlendirme verisi (sayfalara gömülmez, bir kez indirilir)
 write("/assets/routes.json", JSON.stringify({
   def: DEF, countryLangs: CL,
@@ -324,6 +335,14 @@ write("/index.html", `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${cfg.domain}/${l}/">`).join("")}<link rel="alternate" hreflang="x-default" href="${cfg.domain}/${DEF}/">
 <script>var L=${JSON.stringify(LANGS)},n=(navigator.language||"en").toLowerCase(),m={no:"nb",tl:"fil"},c=n.split("-")[0];c=m[c]||c;location.replace("/"+(L.indexOf(c)>-1?c:"${DEF}")+"/");</script></head>
 <body>${LANGS.map(l => `<a href="/${l}/">${T[l].label}</a>`).join(" · ")}</body></html>`);
+// 404: GitHub Pages bilinmeyen her adreste bunu gösterir; dil yoldan ya da tarayıcıdan seçilir
+write("/404.html", `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found – ${BRAND}</title><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">${STYLES}</head>
+<body class="go"><div class="go-box"><a href="/${DEF}/"><img src="/assets/brand/ebankamatik-logo-renkli-acik-zemin.svg" alt="${BRAND}" width="160" height="30"></a>
+<h1>404</h1><p>Page not found.</p><a id="h" class="cta" href="/${DEF}/">${esc(T[DEF].home || "Home")}</a>
+<small>${LANGS.map(l => `<a href="/${l}/" hreflang="${l}" lang="${l}">${T[l].label}</a>`).join(" · ")}</small></div>
+<script>(function(){var L=${JSON.stringify(LANGS)},m={no:"nb",tl:"fil"},s=location.pathname.split("/")[1],n=(navigator.language||"en").toLowerCase().split("-")[0];n=m[n]||n;
+var c=L.indexOf(s)>-1?s:(L.indexOf(n)>-1?n:"${DEF}"),H=${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, T[l].home || T[DEF].home || "Home"])))},h=document.getElementById("h");h.href="/"+c+"/";h.textContent=H[c];h.lang=c;})();</script></body></html>`);
 write("/CNAME", new URL(cfg.domain).hostname + "\n");
 write("/.nojekyll", "");
 write(`/${cfg.indexNowKey}.txt`, cfg.indexNowKey);

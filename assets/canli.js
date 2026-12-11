@@ -3,7 +3,7 @@
 (function () {
   var box = document.querySelector(".live");
   if (!box) return;
-  var d = box.dataset, S = JSON.parse(d.i18n), AFF = JSON.parse(d.aff);
+  var d = box.dataset, S = JSON.parse(d.i18n), AFF = JSON.parse(d.aff), LOGOS = d.logos ? JSON.parse(d.logos) : {};
   var L = d.lang, fc = d.fc, tc = d.tc, input = box.querySelector("input"), rows = box.querySelector(".live-rows");
   var midEl = box.querySelector(".mid"), timer, seq = 0, mid = null;
   var money = function (v, c) { try { return new Intl.NumberFormat(L, { style: "currency", currency: c, maximumFractionDigits: v >= 1000 ? 0 : 2 }).format(v); } catch (e) { return v.toFixed(2) + " " + c; } };
@@ -33,7 +33,8 @@
     var best = list[0].got;
     rows.innerHTML = list.map(function (x, i) {
       var p = x.p, q = x.q, id = AFF[p.alias];
-      var logo = p.logos && p.logos.normal && (p.logos.normal.svgUrl || p.logos.normal.pngUrl);
+      // Önce sağlayıcı panelinde onaylanan yerel logo, yoksa Wise verisindeki logo
+      var logo = LOGOS[p.alias] || (p.logos && p.logos.normal && (p.logos.normal.svgUrl || p.logos.normal.pngUrl));
       var diff = i ? '<small class="neg">−' + money(best - x.got, tc) + "</small>" : '<small class="tag">' + esc(S.best) + "</small>";
       var cta = id ? '<a class="cta sm" rel="sponsored nofollow noopener" target="_blank" href="/go/' + id + "/?from=" + d.from + "&to=" + d.to + "&lang=" + L + '">' + esc(S.go.replace("{p}", p.name)) + ' →</a><small class="ad">' + esc(S.ad) + "</small>" : "";
       return '<div class="lrow' + (i ? "" : " first") + '">' +

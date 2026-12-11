@@ -1,0 +1,39 @@
+/* eBankamatik · marka değişkenleri (kimlik v2, açık tema, 2026-12-11)
+   style.css'ten SONRA yüklenir. v1'deki koyu zemin, degrade ve fuşya kaldırıldı: beyaz zemin, siyah yazı, tek marka moru.
+   Alttaki "eşleme" bölümü mevcut style.css değişkenlerini yeni kimliğe bağlar. */
+:root{
+  /* zemin */
+  --ebk-white:#FFFFFF;        /* ana sayfa zemini, kartlar */
+  --ebk-surface:#F5F5F7;      /* bölüm zemini, giriş alanları, alt bilgi */
+  --ebk-surface-2:#ECECF1;    /* hover, ayırıcı yüzey */
+  --ebk-line:#E4E4EA;         /* kart kenarı, tablo çizgisi */
+
+  /* marka */
+  --ebk-violet:#5B3FE0;        /* logo karesi, bağlantı, seçili durum: beyazla 6,5:1 */
+  --ebk-violet-hover:#4A30C9;
+  --ebk-violet-tint:#F1EEFF;   /* bilgi kutusu, rozet zemini */
+  --ebk-marker:#DED5FF;        /* fosforlu kalem vurgusu (başlıktaki anahtar sözcük) */
+
+  /* anlamlı renkler: yalnız anlamıyla kullanılır */
+  --ebk-ink:#0B0B14;           /* başlık, birincil düğme */
+  --ebk-ink-hover:#26263A;
+  --ebk-text:#1F1F2B;
+  --ebk-text-2:#4A4A5C;
+  --ebk-mute:#6B6A80;          /* ikincil yazı: beyazda 4,9:1 */
+  --ebk-success:#0B7A4E;       /* "en çok ulaşan" tutar ve etiket: 5,4:1 */
+  --ebk-success-tint:#E8F6EE;  /* en iyi teklif satırı */
+  --ebk-marker-green:#CDEFDC;  /* ulaşan tutarın vurgusu */
+  --ebk-loss:#B42318;          /* gizli maliyet, kayıp: 6,4:1 */
+  --ebk-marker-red:#FAD3CE;
+  --ebk-live:#16A34A;          /* canlı fiyat noktası */
+
+  /* biçim */
+  --ebk-radius-s:10px; --ebk-radius:16px; --ebk-radius-l:24px;
+  --ebk-shadow:0 1px 2px #0b0b140d,0 12px 32px #0b0b1412;
+  --ebk-font-display:"Inter Tight",Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --ebk-font-text:Inter,"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",sans-serif;
+
+  /* eşleme: mevcut style.css değişkenleri */
+  --ink:var(--ebk-ink); --ink2:var(--ebk-ink-hover); --paper:var(--ebk-surface); --card:var(--ebk-white);
+  --line:var(--ebk-line); --mute:var(--ebk-mute); --acc:var(--ebk-violet); --lime:var(--ebk-violet); --r:var(--ebk-radius);
+}

@@ -16,6 +16,7 @@ const exists = u => {
   const f = path.join(DIST, p);
   return fs.existsSync(f) && (fs.statSync(f).isFile() || fs.existsSync(path.join(f, "index.html")));
 };
+const seen = new Map(); const assetOk = u => { if (!seen.has(u)) seen.set(u, exists(u)); return seen.get(u); };
 const titles = new Map(), descs = new Map();
 let maxSize = 0, maxFile = "";
 const strip = h => h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
@@ -28,6 +29,7 @@ for (const f of files) {
   // iç bağlantılar
   for (const m of h.matchAll(/href="(\/[^"]*)"/g)) if (!exists(m[1])) add("kırık bağlantı", `${rel} → ${m[1]}`);
   for (const m of h.matchAll(/src="(\/[^"]*)"/g)) if (!exists(m[1])) add("kırık kaynak", `${rel} → ${m[1]}`);
+  for (const m of new Set(h.match(/\/assets\/[A-Za-z0-9._\/-]+\.[a-z0-9]+/g) || [])) if (!assetOk(m)) add("kırık varlık yolu", `${rel} → ${m}`);
   if (isGo || isRoot) continue;
   // hreflang / canonical
   const canon = (h.match(/rel="canonical" href="([^"]+)"/) || [])[1];
@@ -62,6 +64,30 @@ for (const m of idx.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const sm = fs.readFileSync(path.join(DIST, m[1].replace(cfg.domain, "")), "utf8");
   for (const u of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) { smCount++; if (!exists(u[1].replace(cfg.domain, ""))) add("site haritasında olmayan sayfa", u[1]); }
 }
+// 404 sayfası, CSS içi yollar, simge listesi, yayına gitmemesi gerekenler
+const nf = path.join(DIST, "404.html");
+if (!fs.existsSync(nf)) add("404.html yok", "");
+else {
+  const h = fs.readFileSync(nf, "utf8");
+  if (!/name="robots" content="noindex/.test(h)) add("404 indekslenebilir", "");
+  for (const m of h.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!exists(m[1])) add("kırık bağlantı", `/404.html → ${m[1]}`);
+}
+for (const f of fs.readdirSync(path.join(DIST, "assets")).filter(n => n.endsWith(".css"))) {
+  const css = fs.readFileSync(path.join(DIST, "assets", f), "utf8");
+  for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+    if (/^(data:|https?:|#)/.test(m[1])) continue;
+    const u = m[1].startsWith("/") ? m[1] : "/assets/" + m[1];
+    if (!exists(path.posix.normalize(u))) add("CSS'te kırık yol", `${f} → ${m[1]}`);
+  }
+}
+const mf = path.join(DIST, "assets/icons/site.webmanifest");
+if (fs.existsSync(mf)) for (const i of JSON.parse(fs.readFileSync(mf, "utf8")).icons || []) {
+  const u = i.src.startsWith("/") ? i.src : "/assets/icons/" + i.src;
+  if (!exists(u)) add("simge listesinde kırık yol", i.src);
+}
+if (!fs.existsSync(path.join(DIST, "favicon.ico"))) add("favicon.ico yok", "");
+if (fs.existsSync(path.join(DIST, "assets/tasarim"))) add("tasarım klasörü yayında", "dist/assets/tasarim");
+if (fs.existsSync(path.join(DIST, "yonetim"))) add("yönetim paneli yayında", "dist/yonetim");
 if (!fs.existsSync(path.join(DIST, "CNAME"))) add("CNAME yok", "");
 if (!fs.existsSync(path.join(DIST, cfg.indexNowKey + ".txt"))) add("IndexNow anahtarı yok", "");
 
